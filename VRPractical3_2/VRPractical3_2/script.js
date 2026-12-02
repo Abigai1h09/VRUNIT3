@@ -1,0 +1,41 @@
+let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
+let scene, snowmen = [ ], snowflakes = [ ];
+
+// let snowflake;
+
+window.addEventListener("DOMContentLoaded",function() {
+  scene = document.querySelector("a-scene")
+
+for(let i = 0; i < 20; i++){
+    let x = rnd(-20,20);
+    let z = rnd(-20,20);
+    let snowman = new Snowman(x,z);
+    snowmen.push(snowman);
+  }
+  
+     for(let i = 0; i < 20; i++){
+    let x = rnd(-20,20);
+    let y = rnd(5,25);
+    let z = rnd(-20,20);
+    let snowflake = new Snowflake(x,y,z);
+    snowflakes.push(snowflake);
+  }
+
+  // snowflake.addEventListener("click", ()=>{
+  //   snowflake.disappear = true;
+  // })
+
+  loop();
+})
+
+function loop(){
+ for(let snowman of snowmen){
+    snowman.spin();
+  }
+
+  for(let snowflake of snowflakes){
+    snowflake.fall();
+  }
+    
+  window.requestAnimationFrame(loop);
+}
