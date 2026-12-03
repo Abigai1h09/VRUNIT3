@@ -21,9 +21,9 @@ for(let i = 0; i < 20; i++){
     snowflakes.push(snowflake);
   }
 
-  // snowflake.addEventListener("click", ()=>{
-  //   snowflake.disappear = true;
-  // })
+  snowflake.addEventListener("click", ()=>{
+    snowflake.disappear = true;
+  })
 
   loop();
 })
