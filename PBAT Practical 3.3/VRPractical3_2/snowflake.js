@@ -3,11 +3,22 @@ class Snowflake{
     this.x = x;
     this.y = y;
     this.z = z;
-    this.dy = 0.1;
+    this.dy = 0.04;
+    this.flag = false;
     this.obj = document.createElement("a-sphere");
     this.obj.setAttribute("radius",0.4);
     this.obj.setAttribute("opacity",0.75);
     this.obj.setAttribute("position",{x:x,y:y,z:z});
+
+    
+   this.obj.setAttribute("interact", "");
+  
+   this.obj.addEventListener("click", ()=>{
+      this.flag = true;
+      score++;
+      score_text.setAttribute("value", `Score: ${score}`);
+    
+   });
     scene.append( this.obj );
   }
 
@@ -18,4 +29,9 @@ class Snowflake{
       this.y = rnd(10,20);
     }
   }
-}
+    update(){
+      if(this.flag){
+        this.obj.setAttribute("opacity",0);
+      }
+    }
+  }

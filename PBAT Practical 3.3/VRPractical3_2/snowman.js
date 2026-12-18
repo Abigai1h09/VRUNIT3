@@ -2,6 +2,7 @@ class Snowman{
   constructor(x,z){
     this.a = 0;
     this.da = 1;
+    this.turn = false;
     
     this.obj = document.createElement("a-entity")
     for(let i = 0; i < 3; i++){
@@ -38,7 +39,10 @@ class Snowman{
     scene.append(this.obj);
   }
   spin(){
-    this.a += this.da;
-    this.obj.setAttribute("rotation",{x:0, y:this.a, z:0});
+    if(this.turn){
+      this.a += this.da;
+      this.obj.setAttribute("rotation",{x:0, y:this.a, z:0});
+    }
   }
+
 }
