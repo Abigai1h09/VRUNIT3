@@ -1,5 +1,6 @@
 class Tree{
   constructor(x,y,z){
+
     this.obj = document.createElement("a-entity");
   
     let pines = document.createElement("a-cone");
@@ -19,5 +20,12 @@ class Tree{
   }
   scale(size){
     this.obj.setAttribute("scale",{x:size,y:size,z:size});
+  }
+
+  fall(){
+    if(this.turn){
+      this.a += this.da;
+      this.obj.setAttribute("rotation",{x:0, y:this.a, z:0});
+    }
   }
 }

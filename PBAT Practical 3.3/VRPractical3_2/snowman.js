@@ -3,6 +3,8 @@ class Snowman{
     this.a = 0;
     this.da = 1;
     this.turn = false;
+
+
     
     this.obj = document.createElement("a-entity")
     for(let i = 0; i < 3; i++){
@@ -11,6 +13,9 @@ class Snowman{
       body.setAttribute("radius",1.25 - 0.20 * i);
       this.obj.append(body)
     }
+    this.obj.addEventListener("click",()=>{
+      this.turn = true;
+    })
     for(let i = 0; i < 2; i++){
       let eye = document.createElement("a-sphere");
       eye.setAttribute("position",{x:-0.25 + 0.50 * i,y:3.5,z:0.85});

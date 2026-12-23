@@ -10,8 +10,7 @@ class Snowflake{
     this.obj.setAttribute("opacity",0.75);
     this.obj.setAttribute("position",{x:x,y:y,z:z});
 
-    
-   this.obj.setAttribute("interact", "");
+  
   
    this.obj.addEventListener("click", ()=>{
       this.flag = true;
